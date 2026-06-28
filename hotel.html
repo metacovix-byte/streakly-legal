@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hotel Spa Mediterráneo Park</title>
+    <style>
+      :root {
+        --bk-blue: #0a5ad6;
+        --bk-blue-dark: #003580;
+        --ink: #1a1a1a;
+        --muted: #6b6b6b;
+        --green: #008009;
+        --star: #febb02;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        color: var(--ink);
+        background: #f2f2f2;
+        -webkit-font-smoothing: antialiased;
+      }
+      .phone {
+        max-width: 480px;
+        margin: 0 auto;
+        background: #fff;
+        min-height: 100vh;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 0 24px rgba(0,0,0,.08);
+      }
+
+      /* Top bar */
+      .topbar {
+        background: var(--bk-blue);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 18px;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      .topbar .right { display: flex; gap: 22px; align-items: center; }
+      .iconbtn {
+        background: none; border: 0; padding: 0; cursor: pointer;
+        color: #fff; line-height: 0;
+      }
+      .iconbtn svg { display: block; }
+
+      /* Content */
+      .content { padding: 22px 20px 0; }
+
+      .title-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      h1 {
+        font-size: 30px;
+        line-height: 1.15;
+        margin: 0;
+        font-weight: 700;
+        letter-spacing: -0.2px;
+      }
+      .score {
+        background: var(--bk-blue-dark);
+        color: #fff;
+        font-weight: 700;
+        font-size: 22px;
+        border-radius: 8px 8px 8px 0;
+        padding: 8px 12px;
+        flex: 0 0 auto;
+      }
+
+      .badges {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 14px 0 12px;
+      }
+      .stars { display: flex; gap: 2px; color: var(--star); }
+      .thumb {
+        background: var(--star);
+        color: #fff;
+        border-radius: 4px;
+        width: 26px; height: 26px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .genius {
+        background: var(--bk-blue-dark);
+        color: #fff;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 3px 9px;
+        border-radius: 4px;
+        font-style: italic;
+      }
+
+      .address {
+        font-size: 17px;
+        margin: 0 0 22px;
+        color: var(--ink);
+      }
+      .address .fab { color: var(--green); font-weight: 700; }
+
+      /* Photo grid */
+      .gallery {
+        display: grid;
+        grid-template-columns: 2fr 2fr 2fr;
+        grid-template-rows: 200px 130px;
+        gap: 6px;
+      }
+      .gallery .ph {
+        position: relative;
+        overflow: hidden;
+        background: #d8dde3;
+        color: #6b7785;
+        font-size: 12px;
+        display: flex; align-items: center; justify-content: center;
+        text-align: center;
+      }
+      .ph-pool   { grid-column: 1 / 3; grid-row: 1; background: linear-gradient(160deg,#1c3f73 0%, #2f6fb0 45%, #4aa3d9 100%); color: #dfeefb; }
+      .ph-bed1   { grid-column: 3; grid-row: 1; background: linear-gradient(160deg,#efe9df,#d9d2c4); color: #8a8170; }
+      .ph-bed2   { grid-column: 1; grid-row: 2; background: linear-gradient(160deg,#efe9df,#d9d2c4); color: #8a8170; }
+      .ph-rest   { grid-column: 2; grid-row: 2; background: linear-gradient(160deg,#efe7d8,#cfc4ad); color: #8a7f64; }
+      .ph-more   { grid-column: 3; grid-row: 2; background: linear-gradient(160deg,#3a4a3a,#566b50); color: #fff; }
+      .ph-more .overlay {
+        position: absolute; inset: 0;
+        background: rgba(20,30,20,.35);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 30px; font-weight: 700; color: #fff;
+      }
+      .ph .label {
+        position: absolute; bottom: 6px; left: 0; right: 0;
+        font-size: 11px; opacity: .85;
+      }
+
+      /* Bottom CTA */
+      .cta-wrap {
+        margin-top: auto;
+        padding: 16px 16px 20px;
+        position: sticky;
+        bottom: 0;
+        background: #fff;
+        box-shadow: 0 -4px 14px rgba(0,0,0,.06);
+      }
+      .cta {
+        display: block;
+        width: 100%;
+        background: var(--bk-blue);
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        padding: 16px;
+        font-size: 19px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: center;
+      }
+      .cta:hover { background: #094fb8; }
+    </style>
+  </head>
+  <body>
+    <div class="phone">
+      <!-- Top bar -->
+      <div class="topbar">
+        <button class="iconbtn" aria-label="Retour">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="20" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <div class="right">
+          <button class="iconbtn" aria-label="Enregistrer">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21s-7.5-4.7-10-9.2C.6 9 1.4 5.6 4.3 4.6 6.4 3.9 8.6 4.7 10 6.4l2 2.4 2-2.4c1.4-1.7 3.6-2.5 5.7-1.8 2.9 1 3.7 4.4 2.3 7.2C19.5 16.3 12 21 12 21z"/>
+            </svg>
+          </button>
+          <button class="iconbtn" aria-label="Partager">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line>
+              <line x1="15.4" y1="6.5" x2="8.6" y2="10.5"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="content">
+        <div class="title-row">
+          <h1>Hotel Spa Mediterráneo Park</h1>
+          <div class="score">9,1</div>
+        </div>
+
+        <div class="badges">
+          <div class="stars" aria-label="4 étoiles">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          </div>
+          <div class="thumb" aria-label="Recommandé">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2 10h4v12H2zM22 11c0-1.1-.9-2-2-2h-5.3l.8-4.1c.1-.4 0-.8-.3-1.1l-.9-.8-5.6 6.2c-.4.4-.6.9-.6 1.4V20c0 1.1.9 2 2 2h7.5c.8 0 1.5-.5 1.8-1.2l2.6-6.1c.1-.2.1-.4.1-.6V11z"/></svg>
+          </div>
+          <span class="genius">Genius</span>
+        </div>
+
+        <p class="address">
+          Quevedo, s/n, 17480 Roses, Espagne • <span class="fab">Emplacement fabuleux!</span>
+        </p>
+
+        <!-- Photo grid -->
+        <div class="gallery">
+          <div class="ph ph-pool"><span class="label">Piscine extérieure</span></div>
+          <div class="ph ph-bed1"><span class="label">Chambre</span></div>
+          <div class="ph ph-bed2"><span class="label">Chambre</span></div>
+          <div class="ph ph-rest"><span class="label">Restaurant</span></div>
+          <div class="ph ph-more"><div class="overlay">+29</div></div>
+        </div>
+      </div>
+
+      <!-- Bottom CTA -->
+      <div class="cta-wrap">
+        <button class="cta">Choisir chambres</button>
+      </div>
+    </div>
+  </body>
+</html>
